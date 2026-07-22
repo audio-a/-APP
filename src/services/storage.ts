@@ -22,8 +22,14 @@ export function getExpenses(): ExpenseRecord[] {
 }
 
 /** 保存所有支出记录 */
-function saveExpenses(expenses: ExpenseRecord[]): void {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(expenses));
+function saveExpenses(expenses: ExpenseRecord[]): boolean {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(expenses));
+    return true;
+  } catch (err) {
+    console.error('保存数据失败，可能是存储空间已满：', err);
+    return false;
+  }
 }
 
 /** 添加一条支出记录 */
@@ -37,14 +43,18 @@ export function addExpense(record: Omit<ExpenseRecord, 'id' | 'createdAt' | 'upd
     updatedAt: now,
   };
   expenses.push(newRecord);
-  saveExpenses(expenses);
+  if (!saveExpenses(expenses)) {
+    throw new Error('保存失败：存储空间可能已满，请清理旧数据');
+  }
   return newRecord;
 }
 
 /** 删除一条支出记录 */
 export function deleteExpense(id: string): void {
   const expenses = getExpenses().filter((e) => e.id !== id);
-  saveExpenses(expenses);
+  if (!saveExpenses(expenses)) {
+    throw new Error('删除失败：存储空间可能已满');
+  }
 }
 
 /** 更新一条支出记录 */
@@ -57,7 +67,9 @@ export function updateExpense(id: string, updates: Partial<Pick<ExpenseRecord, '
     ...updates,
     updatedAt: new Date().toISOString(),
   };
-  saveExpenses(expenses);
+  if (!saveExpenses(expenses)) {
+    throw new Error('保存失败：存储空间可能已满');
+  }
   return expenses[index];
 }
 

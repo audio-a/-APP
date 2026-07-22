@@ -1,0 +1,78 @@
+/* 黑马记账 - 应用样式 */
+
+/* 整体容器：撑满窗口 */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #f5f5f5;
+}
+
+/* 顶部标题栏 */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  height: 48px;
+  background: #fff;
+  border-bottom: 1px solid #f0f0f0;
+  flex-shrink: 0;
+  -webkit-app-region: drag; /* Tauri 窗口拖拽区域 */
+  user-select: none;
+}
+
+.app-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  display: flex;
+  align-items: center;
+}
+
+/* 三栏主体 */
+.app-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* 左侧导航栏 */
+.sidebar {
+  width: 200px;
+  flex-shrink: 0;
+  background: #fff;
+  overflow: hidden;
+}
+
+/* 中间主内容 */
+.main-content {
+  flex: 1;
+  background: #fafafa;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 右侧统计面板 */
+.stats-panel {
+  width: 300px;
+  flex-shrink: 0;
+  background: #fff;
+  border-left: 1px solid #f0f0f0;
+  overflow: hidden;
+}
+
+/* 底部状态栏 */
+.app-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px;
+  height: 28px;
+  background: #fff;
+  border-top: 1px solid #f0f0f0;
+  font-size: 12px;
+  color: #999;
+  flex-shrink: 0;
+}
